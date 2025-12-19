@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Coded Exchange Gift</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f4f4f9;
+            text-align: center;
+        }
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 90%;
+        }
+        h1 { color: #333; margin-bottom: 0.5rem; }
+        .remaining { font-size: 0.9rem; color: #666; margin-bottom: 2rem; }
+        
+        #display-area {
+            height: 150px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            border: 2px dashed #ddd;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .color-dot {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-bottom: 10px;
+            display: none;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.1s, background-color 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        button:hover { background-color: #45a049; }
+        button:active { transform: scale(0.95); }
+        button:disabled { background-color: #ccc; cursor: not-allowed; }
+
+        #theme-name { font-weight: bold; font-size: 1.4rem; margin: 5px 0; }
+        #theme-desc { font-style: italic; color: #555; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Gift Exchange</h1>
+    <div class="remaining">Colors left: <span id="count">7</span></div>
+
+    <div id="display-area">
+        <div id="dot" class="color-dot"></div>
+        <div id="theme-name">Press the button!</div>
+        <div id="theme-desc">Who's next?</div>
+    </div>
+
+    <button id="draw-btn" onclick="drawColor()">Pick My Color</button>
+    <p id="status-msg" style="margin-top: 15px; font-size: 0.8rem; color: #999;"></p>
+</div>
+
+<script>
+    // Initial list of colors
+    let giftPool = [
+        { name: "Red", hex: "#ff4d4d", desc: "Something Fun (A gift that brings joy, laughter, or excitement.)", emoji: "🔴" },
+        { name: "Orange", hex: "#ffa500", desc: "Something Handy (A practical item that can be used in daily life.)", emoji: "🟠" },
+        { name: "Yellow", hex: "#ffeb3b", desc: "Something Cute (A gift that looks charming, cheerful, or adorable.)", emoji: "🟡" },
+        { name: "Green", hex: "#4caf50", desc: "Something Calming (Something that promotes relaxation or a sense of ease.)", emoji: "🟢" },
+        { name: "Blue", hex: "#2196f3", desc: "Something Comfy (A gift that feels comfortable, cozy, or soft.)", emoji: "🔵" },
+        { name: "Purple", hex: "#9c27b0", desc: "Something Bright (An uplifting item that adds a pop of cheer or positivity.)", emoji: "🟣" },
+        { name: "White", hex: "#ffffff", desc: "Something Homey (Something suitable for the home that adds comfort or warmth.)", border: "#ddd" }
+    ];
+
+    function drawColor() {
+        if (giftPool.length === 0) return;
+
+        const btn = document.getElementById('draw-btn');
+        const randomIndex = Math.floor(Math.random() * giftPool.length);
+        const picked = giftPool.splice(randomIndex, 1)[0];
+
+        // Update UI
+        document.getElementById('dot').style.display = 'block';
+        document.getElementById('dot').style.backgroundColor = picked.hex;
+        document.getElementById('dot').style.border = picked.name === "White" ? "1px solid #ddd" : "none";
+        
+        document.getElementById('theme-name').innerText = picked.emoji ? picked.emoji + " " + picked.name : picked.name;
+        document.getElementById('theme-desc').innerText = picked.desc;
+        
+        document.getElementById('count').innerText = giftPool.length;
+
+        if (giftPool.length === 0) {
+            btn.disabled = true;
+            btn.innerText = "All colors picked!";
+        }
+    }
+</script>
+
+</body>
+</html>
